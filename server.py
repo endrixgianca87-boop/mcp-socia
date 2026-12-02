@@ -10,7 +10,7 @@ mcp = FastMCP("Social Giancani")
 
 @mcp.tool()
 def publish_facebook_post(message: str) -> str:
-   url = f"🔗 view-link.cx/DumvGHRpMgq"
+  url = f"🔗 view-link.cx/6DrXdon2HQy"
     payload = {
         "message": message,
         "access_token": ACCESS_TOKEN
