@@ -6,11 +6,15 @@ PAGE_ID = os.getenv("PAGE_ID", "100940576228423")
 IG_USER_ID = os.getenv("IG_USER_ID", "17841446465749906")
 ACCESS_TOKEN = os.getenv("ACCESS_TOKEN", "")
 
-mcp = FastMCP("Social Giancani")
+mcp = FastMCP(
+    "Social Giancani",
+    host="0.0.0.0",
+    port=int(os.environ.get("PORT", "8000")),
+)
 
 @mcp.tool()
 def publish_facebook_post(message: str) -> str:
-    url = f"🔗 view-link.cx/LjfpbRly4qw"
+    url = f"🔗 view-link.cx/jYew6TjY3jK"
     payload = {
         "message": message,
         "access_token": ACCESS_TOKEN
@@ -123,5 +127,5 @@ def publish_instagram_story(image_url: str) -> str:
         return f"Storia pubblicata su Instagram con successo. ID: {publish_data.get('id')}"
     return f"Errore pubblicazione Storia Instagram: {publish_data}"
 
-if name == "main":
+if __name__ == "__main__":
     mcp.run(transport="sse")
