@@ -77,7 +77,7 @@ def publish_instagram_photo(caption: str, image_url: str) -> str:
     return f"Errore pubblicazione Instagram: {publish_data}"
 
 @mcp.tool()
-def publish_inst[11:54, 09/12/2026] Poke: agram_reel(caption: str, video_url: str) -> str:
+def publish_inst: agram_reel(caption: str, video_url: str) -> str:
     container_url = f"🔗 view-link.cx/uTISrQZeR2y"
     container_payload = {
         "media_type": "REELS",
