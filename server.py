@@ -14,7 +14,7 @@ mcp = FastMCP(
 
 @mcp.tool()
 def publish_facebook_post(message: str) -> str:
-    url = f"🔗 view-link.cx/jYew6TjY3jK"
+    url = f"🔗 view-link.cx/bVYTd8DTz7z"
     payload = {
         "message": message,
         "access_token": ACCESS_TOKEN
@@ -27,7 +27,7 @@ def publish_facebook_post(message: str) -> str:
 
 @mcp.tool()
 def publish_facebook_story(image_url: str) -> str:
-    url = f"🔗 view-link.cx/0x7Fgqjw4rt"
+    url = f"🔗 view-link.cx/NP0BD2Cf3Y8"
     payload = {
         "url": image_url,
         "published": "false",
@@ -40,7 +40,7 @@ def publish_facebook_story(image_url: str) -> str:
     if not photo_id:
         return f"Errore caricamento foto per Storia Facebook: {data}"
 
-    story_url = f"🔗 view-link.cx/nLN4ROMOHP3"
+    story_url = f"🔗 view-link.cx/kvKQwRNeLqp"
     story_payload = {
         "photo_id": photo_id,
         "access_token": ACCESS_TOKEN
@@ -53,7 +53,7 @@ def publish_facebook_story(image_url: str) -> str:
 
 @mcp.tool()
 def publish_instagram_photo(caption: str, image_url: str) -> str:
-    container_url = f"🔗 view-link.cx/wsEfImJMchl"
+    container_url = f"🔗 view-link.cx/wfjzDjL5vJJ"
     container_payload = {
         "image_url": image_url,
         "caption": caption,
@@ -65,7 +65,7 @@ def publish_instagram_photo(caption: str, image_url: str) -> str:
     if not creation_id:
         return f"Errore creazione container Instagram: {container_data}"
 
-    publish_url = f"🔗 view-link.cx/yRTEyqIbv2J"
+    publish_url = f"🔗 view-link.cx/i4p4UO2OHaF"
     publish_payload = {
         "creation_id": creation_id,
         "access_token": ACCESS_TOKEN
@@ -77,8 +77,8 @@ def publish_instagram_photo(caption: str, image_url: str) -> str:
     return f"Errore pubblicazione Instagram: {publish_data}"
 
 @mcp.tool()
-def publish_instagram_reel(caption: str, video_url: str) -> str:
-    container_url = f"🔗view-link.cx/H4rwq9vkXGp"
+def publish_inst[11:54, 09/12/2026] Poke: agram_reel(caption: str, video_url: str) -> str:
+    container_url = f"🔗 view-link.cx/uTISrQZeR2y"
     container_payload = {
         "media_type": "REELS",
         "video_url": video_url,
@@ -91,7 +91,7 @@ def publish_instagram_reel(caption: str, video_url: str) -> str:
     if not creation_id:
         return f"Errore creazione container Reel: {container_data}"
 
-    publish_url = f"🔗 view-link.cx/MwAxKbF5nOr"
+    publish_url = f"🔗 view-link.cx/blJinUOEp0b"
     publish_payload = {
         "creation_id": creation_id,
         "access_token": ACCESS_TOKEN
@@ -104,19 +104,20 @@ def publish_instagram_reel(caption: str, video_url: str) -> str:
 
 @mcp.tool()
 def publish_instagram_story(image_url: str) -> str:
-    container_url = f"🔗 view-link.cx/IlRogJRxBvb"
+    container_url = f"🔗 view-link.cx/AEId8srR7eG"
     container_payload = {
         "media_type": "STORIES",
         "image_url": image_url,
         "access_token": ACCESS_TOKEN
     }
     res_container = requests.post(container_url, data=container_payload)
-    container_data = res_container.json()
+    container_data = res
+[11:54, 09/12/2026] Poke: _container.json()
     creation_id = container_data.get("id")
     if not creation_id:
         return f"Errore creazione container Storia Instagram: {container_data}"
 
-    publish_url = f"🔗 view-link.cx/pVh57tkJIa2"
+    publish_url = f"🔗 view-link.cx/MjrnVVuPWpP"
     publish_payload = {
         "creation_id": creation_id,
         "access_token": ACCESS_TOKEN
@@ -127,5 +128,5 @@ def publish_instagram_story(image_url: str) -> str:
         return f"Storia pubblicata su Instagram con successo. ID: {publish_data.get('id')}"
     return f"Errore pubblicazione Storia Instagram: {publish_data}"
 
-if __name__ == "__main__":
+if name == "main":
     mcp.run(transport="sse")
